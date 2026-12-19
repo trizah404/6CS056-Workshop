@@ -1,33 +1,38 @@
-<nav class="navbar">
-    <a href="{{ url('/') }}" class="brand">Training Institute</a>
-    <div>
-        @auth
-            <a href="{{ route('students.index') }}"
-               class="{{ request()->routeIs('students.*') ? 'active' : '' }}">
-                Students
-            </a>
-            <a href="{{ route('courses.index') }}"
-               class="{{ request()->routeIs('courses.*') ? 'active' : '' }}">
-                Courses
-            </a>
-            <form action="{{ route('logout') }}" method="POST" style="display:inline; margin:0;">
-                @csrf
-                <button type="submit"
-                        style="background:none; border:none; color:inherit; font:inherit; cursor:pointer; padding:0;">
-                    Log Out
-                </button>
-            </form>
-        @endauth
+<nav class="bg-gray-900 text-white">
+    <div class="mx-auto flex max-w-[960px] flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:justify-between md:px-6">
+        <a href="{{ url('/') }}" class="text-lg font-bold tracking-tight hover:text-gray-300">
+            Training Institute
+        </a>
 
-        @guest
-            <a href="{{ route('register') }}"
-               class="{{ request()->routeIs('register') ? 'active' : '' }}">
-                Register
-            </a>
-            <a href="{{ route('login') }}"
-               class="{{ request()->routeIs('login') ? 'active' : '' }}">
-                Login
-            </a>
-        @endguest
+        <div class="flex flex-wrap items-center gap-1 md:gap-2">
+            @auth
+                <a href="{{ route('students.index') }}"
+                   class="rounded-md px-3 py-2 text-sm whitespace-nowrap hover:bg-gray-800 {{ request()->routeIs('students.*') ? 'bg-gray-800 font-semibold text-white' : 'text-gray-300' }}">
+                    Students
+                </a>
+                <a href="{{ route('courses.index') }}"
+                   class="rounded-md px-3 py-2 text-sm whitespace-nowrap hover:bg-gray-800 {{ request()->routeIs('courses.*') ? 'bg-gray-800 font-semibold text-white' : 'text-gray-300' }}">
+                    Courses
+                </a>
+                <form action="{{ route('logout') }}" method="POST" class="inline">
+                    @csrf
+                    <button type="submit"
+                            class="cursor-pointer rounded-md px-3 py-2 text-sm whitespace-nowrap text-gray-300 hover:bg-gray-800">
+                        Log Out
+                    </button>
+                </form>
+            @endauth
+
+            @guest
+                <a href="{{ route('register') }}"
+                   class="rounded-md px-3 py-2 text-sm whitespace-nowrap hover:bg-gray-800 {{ request()->routeIs('register') ? 'bg-gray-800 font-semibold text-white' : 'text-gray-300' }}">
+                    Register
+                </a>
+                <a href="{{ route('login') }}"
+                   class="rounded-md px-3 py-2 text-sm whitespace-nowrap hover:bg-gray-800 {{ request()->routeIs('login') ? 'bg-gray-800 font-semibold text-white' : 'text-gray-300' }}">
+                    Login
+                </a>
+            @endguest
+        </div>
     </div>
 </nav>

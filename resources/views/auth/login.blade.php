@@ -1,39 +1,38 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Login</title>
-    <style>
-        body { font-family: Arial; background: #f4f4f4; padding: 40px; }
-        .container { max-width: 400px; margin: auto; background: white; padding: 25px; border-radius: 8px; }
-        input { width: 100%; padding: 10px; margin: 8px 0 15px; box-sizing: border-box; }
-        button { padding: 10px 20px; background: #2563eb; color: white; border: none; cursor: pointer; }
-        .error { color: red; }
-    </style>
-</head>
-<body>
-<div class="container">
-    <h2>Login</h2>
+<x-layouts.app title="Login">
+    <div class="mx-auto w-full max-w-md">
+        <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+            <h2 class="mb-5 text-xl font-semibold text-gray-900">Login</h2>
 
-    @if ($errors->any())
-        <div class="error">
-            @foreach ($errors->all() as $error)
-                <p>{{ $error }}</p>
-            @endforeach
+            @if ($errors->any())
+                <div class="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3">
+                    @foreach ($errors->all() as $error)
+                        <p class="text-sm text-red-700">{{ $error }}</p>
+                    @endforeach
+                </div>
+            @endif
+
+            <form action="{{ route('login.submit') }}" method="POST">
+                @csrf
+                <div class="mb-4">
+                    <label for="email" class="mb-1 block text-sm font-medium text-gray-700">Email</label>
+                    <input type="email" id="email" name="email" value="{{ old('email') }}" required class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none">
+                </div>
+
+                <div class="mb-5">
+                    <label for="password" class="mb-1 block text-sm font-medium text-gray-700">Password</label>
+                    <input type="password" id="password" name="password" required class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none">
+                </div>
+
+                <button type="submit"
+                        class="w-full cursor-pointer rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+                    Login
+                </button>
+            </form>
+
+            <p class="mt-5 text-center text-sm text-gray-600">
+                Don't have an account?
+                <a href="{{ route('register') }}" class="font-medium text-blue-600 hover:text-blue-800">Register here</a>
+            </p>
         </div>
-    @endif
-
-    <form action="{{ route('login.submit') }}" method="POST">
-        @csrf
-        <label>Email</label>
-        <input type="email" name="email" value="{{ old('email') }}" required>
-
-        <label>Password</label>
-        <input type="password" name="password" required>
-
-        <button type="submit">Login</button>
-    </form>
-
-    <p>Don't have an account? <a href="{{ route('register') }}">Register here</a></p>
-</div>
-</body>
-</html>
+    </div>
+</x-layouts.app>
